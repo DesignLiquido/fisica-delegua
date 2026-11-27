@@ -10,5 +10,12 @@
 
   "dependencias": {},
 
-  "simbolos": ["velocidadeMedia", "deltaS", "deltaT", "aceleracao", "mrufh", "mruv"]
+  "simbolos": [
+    { "tipo": "funcao", "nome": "velocidadeMedia", "tipoRetorno": "número", "argumentos": [{ "nome": "intervaloDeslocamento", "tipo": "número" }, { "nome": "intervaloTempo", "tipo": "número" }], "documentacao": "Deslocamento dividido pelo tempo." },
+    { "tipo": "funcao", "nome": "deltaS", "tipoRetorno": "número", "argumentos": [{ "nome": "s0", "tipo": "número" }, { "nome": "s", "tipo": "número" }], "documentacao": "Deslocamento, s - s0." },
+    { "tipo": "funcao", "nome": "deltaT", "tipoRetorno": "número", "argumentos": [{ "nome": "t0", "tipo": "número" }, { "nome": "t", "tipo": "número" }], "documentacao": "Intervalo de tempo, t - t0." },
+    { "tipo": "funcao", "nome": "aceleracao", "tipoRetorno": "número", "argumentos": [{ "nome": "velocidadeFinal", "tipo": "número" }, { "nome": "velocidadeInicial", "tipo": "número" }, { "nome": "tempoFinal", "tipo": "número" }, { "nome": "tempoInicial", "tipo": "número" }], "documentacao": "Aceleração média." },
+    { "tipo": "funcao", "nome": "mrufh", "tipoRetorno": "vetor", "argumentos": [{ "nome": "s0", "tipo": "número" }, { "nome": "v", "tipo": "número" }, { "nome": "t", "tipo": "número" }], "documentacao": "MRU: vetor com o texto da função e das posições de 0 a t." },
+    { "tipo": "funcao", "nome": "mruv", "tipoRetorno": "vetor", "argumentos": [{ "nome": "s0", "tipo": "número" }, { "nome": "s", "tipo": "número" }, { "nome": "a", "tipo": "número" }], "documentacao": "MRUV (Torricelli): velocidades nas posições de 0 a s - 1." }
+  ]
 }
