@@ -1,0 +1,8 @@
+// Pacote `fisica`: operações de física em português, escrito em Delégua.
+//
+// Ponto de entrada do pacote (veja pacoteca.jsonc). Uso:
+//
+//     importar tudo como fisica de "fisica"
+//
+// A interface segue a do pacote npm @designliquido/delegua-fisica, usado pelo delegua-node,
+// para que o mesmo programa funcione em todas as realizações.
