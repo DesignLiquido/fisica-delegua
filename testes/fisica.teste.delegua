@@ -1,0 +1,32 @@
+importar { grupo, teste, afirmar } de "testes"
+importar tudo como fisica de "../fontes/fisica.delegua"
+
+grupo("Cinemática", funcao() {
+    teste("velocidade média, deslocamento e intervalo de tempo", funcao() {
+        afirmar.igual(5, fisica.velocidadeMedia(100, 20))
+        afirmar.igual(7, fisica.deltaS(3, 10))
+        afirmar.igual(-2, fisica.deltaT(5, 3))
+    })
+
+    teste("aceleração média", funcao() {
+        afirmar.igual(2, fisica.aceleracao(30, 10, 15, 5))
+    })
+
+    teste("mrufh descreve as posições", funcao() {
+        var resultado = fisica.mrufh(0, 2, 3)
+        afirmar.igual(1, resultado.tamanho())
+        afirmar.igual("Função: 0+(2)*t<br>Posições: 0,2,4,6", resultado[0])
+        afirmar.igual("Função: 1.5+(-1)*t<br>Posições: 1.5,0.5", fisica.mrufh(1.5, -1, 1)[0])
+    })
+
+    teste("mruv (Torricelli)", funcao() {
+        var velocidades = fisica.mruv(0, 4, 2)
+        afirmar.igual(4, velocidades.tamanho())
+        afirmar.igual(0, velocidades[0])
+        afirmar.igual(2, velocidades[1])
+        var diferenca = velocidades[3] * velocidades[3] - 12
+        afirmar.verdadeiro(diferenca < 0.000000001 e diferenca > -0.000000001)
+        var antes = fisica.mruv(2, 1, 1)[0]
+        afirmar.verdadeiro(antes != antes)
+    })
+})

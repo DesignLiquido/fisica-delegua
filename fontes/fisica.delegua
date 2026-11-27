@@ -4,5 +4,59 @@
 //
 //     importar tudo como fisica de "fisica"
 //
-// A interface segue a do pacote npm @designliquido/delegua-fisica, usado pelo delegua-node,
-// para que o mesmo programa funcione em todas as realizações.
+//     escreva(fisica.velocidadeMedia(100, 20))     // 5
+//
+// A interface segue a do pacote npm @designliquido/delegua-fisica, usado pelo delegua-node.
+
+// ── Cinemática ──
+
+// Velocidade média: deslocamento / tempo.
+funcao velocidadeMedia(intervaloDeslocamento, intervaloTempo) {
+    retorna intervaloDeslocamento / intervaloTempo
+}
+
+// Deslocamento: s - s0.
+funcao deltaS(s0, s) {
+    retorna s - s0
+}
+
+// Intervalo de tempo: t - t0.
+funcao deltaT(t0, t) {
+    retorna t - t0
+}
+
+// Aceleração média: (v - v0) / (t - t0).
+funcao aceleracao(velocidadeFinal, velocidadeInicial, tempoFinal, tempoInicial) {
+    retorna (velocidadeFinal - velocidadeInicial) / (tempoFinal - tempoInicial)
+}
+
+// Movimento retilíneo uniforme: as posições s0 + v·i para i de 0 a t. Devolve um vetor com
+// um texto, como o delegua-fisica: "Função: s0+(v)*t<br>Posições: p0,p1,...".
+funcao mrufh(s0, v, t) {
+    var posicoes = []
+    var i = 0
+    enquanto i <= t {
+        posicoes.adicionar(texto(s0 + v * i))
+        i = i + 1
+    }
+    var descricao = "Função: " + texto(s0) + "+(" + texto(v) + ")*t<br>Posições: " + posicoes.juntar(",")
+    var resultado = [descricao]
+    retorna resultado
+}
+
+// Movimento retilíneo uniformemente variado (Torricelli, partindo do repouso): a velocidade
+// √(2·a·(i - s0)) em cada posição i de 0 a s - 1. Raízes de números negativos dão NaN.
+funcao mruv(s0, s, a) {
+    var velocidades = []
+    var i = 0
+    enquanto i < s {
+        var radicando = 2 * a * (i - s0)
+        se radicando < 0 {
+            velocidades.adicionar(0 / 0)
+        } senao {
+            velocidades.adicionar(radicando ** 0.5)
+        }
+        i = i + 1
+    }
+    retorna velocidades
+}
